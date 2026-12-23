@@ -1,0 +1,30 @@
+/* PEINTURE CHEF: premium afwerking */
+:root { --serif: Marcellus, "Times New Roman", serif; --sans: Manrope, "Helvetica Neue", Arial, sans-serif; --gold: #c9a56f; --gold-deep: #d3b181; }
+.pc-home h1, .pc-home h2, .pc-home h3 { font-family: var(--serif); font-weight: 400; }
+.pc-home em, .pc-home .pc-quote em, .pc-home .pc-aside__quote em { font-style: normal; color: var(--gold-deep); }
+.pc-home .pc-nav .navigation-item { font-family: var(--sans); }
+.pc-home .pc-nav .pc-homelink { font-family: var(--serif); font-size: 17px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; text-decoration: none; color: #fff; }
+.pc-homelink b { font-weight: 400; color: var(--gold); }
+.pc-home .pc-hero__title { font-size: clamp(50px, 11vw, 144px); line-height: 1; letter-spacing: .04em; }
+.pc-word { display: inline-block; animation: pc-word 1.4s var(--ease) .2s both; }
+.pc-word--gold { color: var(--gold); animation-delay: .5s; }
+@keyframes pc-word { from { clip-path: inset(0 100% 0 0); transform: translateY(14px); } to { clip-path: inset(-10% -5% -10% 0); transform: none; } }
+/* fijne gouden kaderlijn rond het openingsbeeld */
+.pc-hero::before { content: ""; position: absolute; inset: 14px; z-index: 1; border: 1px solid rgba(201,165,111,.35); pointer-events: none; }
+/* knoppen: zachte lichtstreep */
+.pc-btn { position: relative; overflow: hidden; }
+.pc-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-110%); transition: transform .8s var(--ease); pointer-events: none; }
+.pc-btn:hover::after { transform: translateX(110%); }
+/* diensten: gouden lijn die meeloopt */
+.pc-service { position: relative; }
+.pc-service::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.pc-service:hover::after { transform: scaleX(1); }
+.pc-tile::after { content: ""; position: absolute; inset: 12px; border: 1px solid var(--gold); opacity: 0; transform: scale(1.04); transition: opacity .4s, transform .6s var(--ease); pointer-events: none; }
+.pc-tile:hover::after { opacity: .8; transform: none; }
+/* leesvoortgang */
+@supports (animation-timeline: scroll()) {
+  body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform-origin: left; animation: pc-progress linear; animation-timeline: scroll(); z-index: 1001; }
+}
+@keyframes pc-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 479px) { .pc-home .pc-nav .pc-homelink { font-size: 13px; letter-spacing: .14em; } .pc-brand__sep { display: none; } .pc-hero::before { inset: 8px; } }
+@media (prefers-reduced-motion: reduce) { .pc-word { animation: none; } .pc-btn::after { display: none; } body::after { display: none; } }
